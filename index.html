@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>University of Embu - CRE Student Portal</title>
+<style>
+/* COLORS: Fresh University Theme */
+:root {
+    --primary-color: #4B0082;  /* Indigo */
+    --secondary-color: #E6E6FA; /* Lavender */
+    --accent-color: #FFD700; /* Gold */
+    --text-color: #222;
+    --card-bg: #ffffff;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin:0;
+    background: var(--secondary-color);
+    color: var(--text-color);
+}
+
+h2,h3,h4 { margin: 0 0 10px 0; }
+
+.center-box {
+    max-width: 400px;
+    margin: 100px auto;
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px #888;
+    text-align: center;
+}
+
+input, textarea, select { 
+    width: 95%; padding:10px; margin:10px 0; border:1px solid #666; border-radius:5px;
+}
+
+button { 
+    padding:10px 25px; margin:5px 0; border:none; border-radius:5px; background: var(--primary-color); color:white; cursor:pointer; 
+}
+
+.navbar { 
+    background: var(--primary-color); 
+    color:white; 
+    padding:15px; 
+    display:flex; 
+    justify-content:space-between; 
+    align-items:center; 
+}
+
+.menu-icon { cursor:pointer; font-size:26px; }
+
+.side-menu { 
+    width:250px; 
+    background: var(--primary-color); 
+    height:100%; 
+    position:fixed; 
+    top:0; 
+    left:-260px; 
+    padding-top:20px; 
+    transition:0.3s; 
+    color:white; 
+    z-index:1000; 
+}
+
+.side-menu.open { left:0; }
+.side-menu a { display:block; padding:12px 20px; color:white; text-decoration:none; font-size:17px; }
+.side-menu a:hover { background:#330066; }
+
+.container { padding:20px; margin-left:0; transition: margin-left 0.3s; }
+.container.shifted { margin-left:250px; }
+
+.card { background: var(--card-bg); padding:15px; border-radius:7px; margin:10px 0; box-shadow:0 0 7px #bbb; }
+.hidden { display:none; }
+
+footer { text-align:center; background: var(--primary-color); color:white; padding:12px; margin-top:40px; }
+
+ul { padding-left:20px; }
+textarea { resize:none; }
+
+input:focus, textarea:focus { outline:none; border:1px solid var(--primary-color); }
+
+</style>
+</head>
+<body>
+
+<!-- LOGIN PAGE -->
+<div id="loginPage" class="center-box">
+  <h2>University of Embu</h2>
+  <h3>CRE Student Portal</h3>
+  <input type="text" id="username" placeholder="Enter Name">
+  <input type="text" id="studentID" placeholder="Enter Student ID">
+  <button onclick="login()">Login</button>
+</div>
+
+<!-- SIDE MENU -->
+<div id="sideMenu" class="side-menu hidden">
+  <a onclick="showPage('dashboard')">Dashboard</a>
+  <a onclick="showPage('timetable')">Timetable & Planner</a>
+  <a onclick="showPage('quiz')">Online Quiz</a>
+  <a onclick="showPage('fees')">Fees Tracking</a>
+  <a onclick="showPage('library')">Library</a>
+  <a onclick="showPage('chat')">Student Chat</a>
+  <a onclick="showPage('assignments')">Assignments</a>
+  <a onclick="showPage('notes')">Notes & Revision</a>
+  <a onclick="showPage('events')">Events</a>
+  <a onclick="showPage('analytics')">CRE Results</a>
+  <a onclick="showPage('counseling')">Counseling</a>
+  <a onclick="showPage('attendance')">Attendance</a>
+  <a onclick="logout()">Logout</a>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="hidden container">
+  <div class="navbar"><span class="menu-icon" onclick="toggleMenu()">☰</span><h3>Welcome, <span id="studentName"></span></h3></div>
+  <div class="card"><h3>Dashboard Overview</h3><p>Select a feature from the menu to start.</p></div>
+</div>
+
+<!-- TIMETABLE -->
+<div id="timetable" class="hidden container">
+  <div class="navbar"><span class="menu-icon" onclick="toggleMenu()">☰</span><h3>Digital Timetable & Planner</h3></div>
+  <div class="card">
+    <h4>Weekly Timetable</h4>
+    <p>Mon: CRE Lecture</p>
+    <p>Tue: Lab / Seminar</p>
+    <p>Wed: Tutorial</p>
+    <p>Thu: Project Work</p>
+    <p>Fri: Revision</p>
+    <textarea id="planner" placeholder="Add your weekly plans..."></textarea>
+    <button onclick="savePlanner()">Save Planner</button>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div id="quiz" class="hidden container">
+  <div class="navbar"><span class="menu-icon" onclick="toggleMenu()">☰</span><h3>Online Quiz</h3></div>
+  <div class="card">
+    <h4>CRE Quiz Questions:</h4>
+    <p>1. What is the Golden Rule in CRE?</p>
+    <p>2. Who wrote the Ten Commandments?</p>
+    <p>3. Define Christian Ethics.</p>
+    <p>4. What is the main theme of the Sermon on the Mount?</p>
+    <p>5. Name one parable of Jesus.</p>
+    <p>6. What is the role of prophets in the Old Testament?</p>
+    <p>7. Define Christian Apologetics.</p>
+    <p>8. What is the Trinity?</p>
+    <p>9. Explain the concept of sin in Christianity.</p>
+    <p>10. What is the Great Commission?</p>
+    <p>11. Name a key event in Church History.</p>
+    <p>12. Define the term 'salvation'.</p>
+    <p>13. What is Christian Worship?</p>
+    <p>14. Explain the concept of evangelism.</p>
+    <p>15. Name one ethical principle taught in CRE.</p>
+    <p>16. What is the meaning of baptism?</p>
+    <p>17. Who is considered the founder of Christianity?</p>
+    <p>18. Define Pastoral Care.</p>
+    <p>19. What is the significance of the Resurrection?</p>
+    <p>20. Name one Christian Denomination.</p>
+    <p>21. Explain the role of faith in Christianity.</p>
+    <p>22. What is Christian Social Ethics?</p>
+    <p>23. What does the Bible say about love?</p>
+    <p>24. Define Spiritual Formation.</p>
+    <p>25. What is the importance of prayer in Christian life?</p>
+  </div>
+</div>
+
+
+<!-- FEES -->
+<div id="fees" class="hidden container">
+  <div class="navbar"><span class="menu-icon" onclick="toggleMenu()">☰</span><h3>School Fees Tracking</h3></div>
+  <div class="card">
+    <p>Total Fees: $1500</p>
+    <p>Paid: $<span id="paidFees">0</span></p>
+    <input type="number" id="feePay" placeholder="Enter amount to pay">
+    <button onclick="payFees()">Pay</button>
+  </div>
+</div>
+
+<!-- LIBRARY -->
+<div id="library" class="hidden container">
+  <div class="navbar"><span class="menu-icon" onclick="toggleMenu()">☰</span><h3>Library</h3></div>
+  <div class="card">
+    <ul>
+      <li>CRE Fundamentals</li>
+      <li>Ethics and Morality</li>
+      <li>Religious Studies</li>
+      <li>Comparative Religions</li>
+      <li>Biblical Foundations</li>
+      <li>Old Testament Theology</li>
+      <li>New Testament Theology</li>
+      <li>Christian Apologetics</li>
+      <li>Philosophy of Religion</li>
+      <li>Church History</li>
+      <li>Christian Mission and Evangelism</li>
+      <li>Christian Worship and Liturgy</li>
+      <li>Systematic Theology</li>
+      <li>Christian Social Ethics</li>
+      <li>Christian Leadership and Discipleship</li>
+      <li>Counseling and Pastoral Care</li>
+      <li>Christian Spiritual Formation</li>
+      <li>Religion and Society</li>
+      <li>Christian Worldview and Apologetics</li>
+      <li>Contemporary Religious Issues</li>
+    </ul>
+  </div>
+</div>
+
+<!-- CHAT -->
+<div id="chat" class="hidden container">
+  <div class="navbar"><span class="menu-icon" onclick="toggleMenu()">☰</span><h3>Student Chat / Support</h3></div>
+  <div class="card">
+    <textarea id="chatInput" placeholder="Type message"></textarea>
+    <button onclick="sendMessage()">Send</button>
+    <ul id="chatBox"></ul>
+  </div>
+</div>
+
+<!-- ASSIGNMENTS -->
+<div id="assignments" class="hidden container">
+  <div class="navbar"><span class="menu-icon" onclick="toggleMenu()">☰</span><h3>Assignment Submission</h3></div>
+  <div class="card">
+    <textarea id="assignmentInput" placeholder="Write assignment or paste link"></textarea>
+    <button onclick="submitAssignment()">Submit</button>
+    <ul id="assignmentList"></ul>
+  </div>
+</div>
+
+<!-- NOTES -->
+<div id="notes" class="hidden container">
+  <div class="navbar"><span class="menu-icon" onclick="toggleMenu()">☰</span><h3>Digital Notes & Revision Hub</h3></div>
+  <div class="card">
+    <textarea id="noteInput" placeholder="Add notes"></textarea>
+    <button onclick="saveNote()">Save Note</button>
+    <ul id="noteList"></ul>
+  </div>
+</div>
+
+<!-- EVENTS -->
+<div id="events" class="hidden container">
+  <div class="navbar"><span class="menu-icon" onclick="toggleMenu()">☰</span><h3>School Events</h3></div>
+  <div class="card">
+    <ul>
+      <li>CRE Seminar: Nov 20</li>
+      <li>Project Deadline: Nov 30</li>
+      <li>Exam Revision: Dec 10</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ANALYTICS / CRE RESULTS -->
+<div id="analytics" class="hidden container">
+  <div class="navbar"><span class="menu-icon" onclick="toggleMenu()">☰</span><h3>CRE Subject Results</h3></div>
+  <div class="card">
+    <h4>CRE Units Scores</h4>
+    <ul>
+      <li>Biblical Foundations: <span id="unit1">85%</span></li>
+      <li>Old Testament Theology: <span id="unit2">78%</span></li>
+      <li>New Testament Theology: <span id="unit3">92%</span></li>
+      <li>Christian Ethics and Morality: <span id="unit4">80%</span></li>
+      <li>Christian Apologetics: <span id="unit5">88%</span></li>
+      <li>Philosophy of Religion: <span id="unit6">90%</span></li>
+      <li>Church History: <span id="unit7">82%</span></li>
+      <li>Christian Mission and Evangelism: <span id="unit8">85%</span></li>
+      <li>Christian Worship and Liturgy: <span id="unit9">79%</span></li>
+      <li>Systematic Theology: <span id="unit10">87%</span></li>
+      <li>Comparative Religions: <span id="unit11">90%</span></li>
+      <li>Christian Social Ethics: <span id="unit12">83%</span></li>
+      <li>Christian Leadership and Discipleship: <span id="unit13">86%</span></li>
+      <li>Counseling and Pastoral Care: <span id="unit14">81%</span></li>
+      <li>Christian Spiritual Formation: <span id="unit15">89%</span></li>
+      <li>Religion and Society: <span id="unit16">84%</span></li>
+      <li>Christian Worldview and Apologetics: <span id="unit17">88%</span></li>
+    </ul>
+  </div>
+</div>
+
+
+<!-- COUNSELING -->
+<div id="counseling" class="hidden container">
+  <div class="navbar"><span class="menu-icon" onclick="toggleMenu()">☰</span><h3>Online Counseling Booking</h3></div>
+  <div class="card">
+    <input type="date" id="counselDate">
+    <button onclick="bookCounsel()">Book Counseling</button>
+    <p id="counselResult"></p>
+  </div>
+</div>
+
+<!-- ATTENDANCE -->
+<div id="attendance" class="hidden container">
+  <div class="navbar"><span class="menu-icon" onclick="toggleMenu()">☰</span><h3>Attendance</h3></div>
+  <div class="card">
+    <p>Total Lectures: 20</p>
+    <p>Attended: 18</p>
+    <p>Attendance: 90%</p>
+  </div>
+</div>
+
+<footer>© 2025 University of Embu - CRE Student Portal</footer>
+
+<script>
+// LOGIN FUNCTIONALITY
+function login(){
+  let name = username.value.trim();
+  let id = studentID.value.trim();
+  if(!name || !id){
+    alert("Please enter both Name and Student ID");
+    return;
+  }
+  localStorage.setItem("studentName", name);
+  localStorage.setItem("studentID", id);
+  loginPage.style.display="none";
+  sideMenu.classList.remove("hidden");
+  showPage("dashboard");
+}
+
+// MENU & NAVIGATION
+function toggleMenu(){ sideMenu.classList.toggle("open"); }
+function hideAll(){ 
+  let pages = document.querySelectorAll(".container");
+  pages.forEach(p=>p.style.display="none"); 
+}
+function showPage(id){
+  hideAll();
+  document.getElementById(id).style.display="block";
+  document.getElementById("studentName").innerText = localStorage.getItem("studentName");
+  if(sideMenu.classList.contains("open")) sideMenu.classList.remove("open");
+}
+
+// FEES
+let totalFees = 1500;
+let paid = 0;
+function payFees(){
+  let amt = parseFloat(feePay.value);
+  if(!amt || amt<=0){ alert("Enter a valid amount"); return;}
+  paid+=amt;
+  if(paid>totalFees) paid = totalFees;
+  paidFees.innerText=paid;
+  feePay.value="";
+}
+
+// PLANNER
+function savePlanner(){
+  localStorage.setItem("planner", planner.value);
+  alert("Planner saved!");
+}
+
+// QUIZ
+function submitQuiz(){
+  let ans = quizAnswer.value.trim().toLowerCase();
+  quizResult.innerText = (ans==="love your neighbor") ? "Correct!" : "Wrong!";
+}
+
+// CHAT
+function sendMessage(){
+  let msg = chatInput.value.trim();
+  if(!msg) return;
+  let list = JSON.parse(localStorage.getItem("chat")||"[]");
+  list.push(localStorage.getItem("studentName")+": "+msg);
+  localStorage.setItem("chat", JSON.stringify(list));
+  chatInput.value="";
+  updateChat();
+}
+function updateChat(){
+  let list = JSON.parse(localStorage.getItem("chat")||"[]");
+  chatBox.innerHTML="";
+  list.forEach(m=>{ let li=document.createElement("li"); li.innerText=m; chatBox.appendChild(li);});
+}
+updateChat();
+
+// ASSIGNMENTS
+function submitAssignment(){
+  let txt = assignmentInput.value.trim();
+  if(!txt) return;
+  let list = JSON.parse(localStorage.getItem("assignments")||"[]");
+  list.push(txt);
+  localStorage.setItem("assignments", JSON.stringify(list));
+  assignmentInput.value="";
+  loadAssignments();
+}
+function loadAssignments(){
+  let list = JSON.parse(localStorage.getItem("assignments")||"[]");
+  assignmentList.innerHTML="";
+  list.forEach(a=>{ let li=document.createElement("li"); li.innerText=a; assignmentList.appendChild(li); });
+}
+loadAssignments();
+
+// NOTES
+function saveNote(){
+  let txt = noteInput.value.trim();
+  if(!txt) return;
+  let list = JSON.parse(localStorage.getItem("notes")||"[]");
+  list.push(txt);
+  localStorage.setItem("notes", JSON.stringify(list));
+  noteInput.value="";
+  loadNotes();
+}
+function loadNotes(){
+  let list = JSON.parse(localStorage.getItem("notes")||"[]");
+  noteList.innerHTML="";
+  list.forEach(n=>{ let li=document.createElement("li"); li.innerText=n; noteList.appendChild(li); });
+}
+loadNotes();
+
+// COUNSELING
+function bookCounsel(){
+  let date = counselDate.value;
+  if(!date){ counselResult.innerText="Pick a date!"; return;}
+  counselResult.innerText="Counseling booked for "+date;
+}
+
+// LOGOUT
+function logout(){ localStorage.clear(); location.reload(); }
+</script>
+
+</body>
+</html>
